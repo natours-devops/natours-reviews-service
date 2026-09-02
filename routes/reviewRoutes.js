@@ -4,6 +4,9 @@ const { protect, restrictTo } = require('../middleware/auth');
 
 const router = express.Router({ mergeParams: true });
 
+// Internal route — called by Tour Service to fetch reviews for a tour (no auth needed)
+router.get('/internal', reviewController.getAllReviews);
+
 router.use(protect);
 
 router.route('/')
